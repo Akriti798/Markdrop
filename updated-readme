@@ -1,0 +1,98 @@
+<p align="center">
+  <img alt="Markdrop Logo" src="https://github.com/user-attachments/assets/7ba9de7e-e4c0-44ee-8e39-3279311e25e8" />
+</p>
+
+<h1 align="center">Markdrop: The Visual Markdown Builder</h1>
+
+<p align="center">
+  <strong>Turn Ideas Into Beautiful Markdown.</strong><br>The easiest way to create professional <code>.md</code> files—just write naturally and export!
+</p>
+
+---
+
+## 🚀 Key Features
+
+Markdrop is a feature-rich, visual editor designed specifically for creating high-quality documentation, such as READMEs and internal guides, without writing raw Markdown syntax.
+
+### Drag-and-Drop Building
+* **Visual Editor:** Use an intuitive drag-and-drop interface to build your document structure.
+* **Live Preview:** Instantly see how your Markdown will render in real-time.
+* **Raw View:** Switch to the raw Markdown code editor for fine-tuning.
+* **Full Control:** Easily rearrange, edit, and delete blocks with hover controls.
+
+### Rich Content Blocks
+Markdrop supports a comprehensive set of Markdown elements and custom blocks:
+
+| Category | Blocks |
+| :--- | :--- |
+| **Structure** | Headings (H1-H6), Paragraph, Blockquote, Horizontal Separator |
+| **Data** | Tables (with live editing) and Code Blocks (with language selection) |
+| **Lists** | Ordered Lists, Unordered Lists, and interactive Task Lists |
+| **Media** | Images (supports alignment, width/height control), Video embeds |
+| **Badges** | Generate **Shields.io Badges** and **Skill Icons** instantly |
+
+### Import & Export
+* **Import:** Load existing Markdown files (`.md`, `.markdown`, `.txt`) directly into the visual editor.
+* **Export:** Download your finalized content as **Markdown (`.md`)**, **PDF**, or **HTML**.
+
+---
+
+## 🛠️ Tech Stack
+
+Markdrop is built as a modern web application:
+
+| Component | Technology | Description |
+| :--- | :--- | :--- |
+| **Frontend** | [**React**](https://react.dev/) with [**Vite**](https://vitejs.dev/) | Fast and modern front-end tooling. |
+| **UI/Styling** | [**Tailwind CSS**](https://tailwindcss.com/) & [**Shadcn/UI**](https://ui.shadcn.com/) | Beautiful, utility-first styling and components. |
+| **D&D** | [**Dnd-Kit**](https://dndkit.com/) | Powerful and accessible drag and drop library. |
+| **Markdown** | [**React Markdown**](https://github.com/remarkjs/react-markdown) with `remark-gfm` and `rehype-raw` | Handles parsing, rendering, and GitHub Flavored Markdown support. |
+
+---
+
+## 💻 Getting Started
+
+Markdrop uses **pnpm**.
+
+1.  **Install Dependencies:** Run this command in the project's root folder:
+    ```bash
+    pnpm install
+    ```
+2.  **Start Development Server:**
+    ```bash
+    pnpm run dev
+    ```
+    The application will be available at `http://localhost:3000`.
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! Please review the guidelines below and in the official project files before starting work.
+
+**Important Contribution Guidelines:**
+
+* **Check for an existing issue first** [cite: 2025-10-25].
+* **Create one if needed**, using the provided templates [cite: 2025-10-25].
+* **Wait to be assigned** before starting work [cite: 2025-10-25].
+
+### Contribution Steps:
+
+1.  **Make Changes** in your new feature branch (e.g., `docs/update-readme`).
+2.  **Run Code Quality Checks** (Linting and Formatting):
+    ```bash
+    pnpm clean
+    ```
+3.  **Commit** with a clear, descriptive commit message (e.g., `docs: Improve README with features and setup guide`) [cite: 2025-10-25].
+4.  **Push** to your fork.
+
+Refer to the complete instructions in:
+* [CONTRIBUTING.md](./.github/CONTRIBUTING.md)
+* [CODE_OF_CONDUCT.md](./.github/CODE_OF_CONDUCT.md)
+* [PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md)
+
+---
+
+## ⚖️ License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
