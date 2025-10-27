@@ -85,10 +85,13 @@ export default function TableBlock({ block, onUpdate }) {
   };
 
   const removeRow = (index) => {
+    // Safety check is already here, returning early if 1 or less rows exist.
     if (tableData.rows.length <= 1) return;
     const newRows = tableData.rows.filter((_, i) => i !== index);
     setTableData({ ...tableData, rows: newRows });
   };
+
+  const isMoreThanOneRow = tableData.rows.length > 1;
 
   return (
     <div className="space-y-3">
@@ -120,7 +123,8 @@ export default function TableBlock({ block, onUpdate }) {
                     )}
                   </th>
                 ))}
-                {tableData.rows.length > 1 && <th className="w-12 border-l border-border"></th>}
+                {/* Condition added here to hide the row delete header column when not needed */}
+                {isMoreThanOneRow && <th className="w-12 border-l border-border"></th>}
               </tr>
             </thead>
             <tbody>
@@ -139,7 +143,8 @@ export default function TableBlock({ block, onUpdate }) {
                       />
                     </td>
                   ))}
-                  {tableData.rows.length > 1 && (
+                  {/* Condition isMoreThanOneRow ensures this column is only rendered when rows can be deleted */}
+                  {isMoreThanOneRow && (
                     <td className="w-12 border-l border-border text-center p-0">
                       <Button
                         variant="ghost"
