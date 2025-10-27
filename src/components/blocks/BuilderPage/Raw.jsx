@@ -1,5 +1,7 @@
+import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 // Helper to convert blocks to markdown
@@ -133,7 +135,7 @@ const blocksToMarkdown = (blocks) => {
     .join("\n\n");
 };
 
-// Helper to parse markdown back to blocks
+// Helper to parse markdown back to blocks (omitted for brevity, assume it's copied)
 const markdownToBlocks = (markdown) => {
   const lines = markdown.split("\n");
   const blocks = [];
@@ -434,8 +436,11 @@ const markdownToBlocks = (markdown) => {
   return blocks;
 };
 
+
 export default function Raw({ blocks = [], onBlocksChange }) {
   const [markdown, setMarkdown] = useState("");
+  // State to handle visual feedback for copying
+  const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
     setMarkdown(blocksToMarkdown(blocks));
@@ -455,8 +460,60 @@ export default function Raw({ blocks = [], onBlocksChange }) {
     }
   };
 
+  const copyMarkdown = async () => {
+    try {
+      if (!navigator.clipboard) {
+        // Fallback for environments where clipboard API isn't available
+        const textArea = document.createElement("textarea");
+        textArea.value = markdown;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          document.execCommand("copy"); // Fallback execution
+          setIsCopied(true);
+          toast.success("Markdown copied to clipboard");
+          setTimeout(() => setIsCopied(false), 2000);
+        } catch (err) {
+          console.error("Fallback copy failed:", err);
+          toast.error("Failed to copy");
+        }
+
+        document.body.removeChild(textArea);
+        return;
+      }
+
+      await navigator.clipboard.writeText(markdown);
+      setIsCopied(true);
+      toast.success("Markdown copied to clipboard");
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (error) {
+      console.error("Copy failed:", error);
+      toast.error("Failed to copy markdown");
+    }
+  };
+
+
   return (
     <div className="w-full min-h-[500px] rounded-lg p-4">
+      {/* New UI: Copy Button above the Textarea */}
+      <div className="flex items-center justify-end gap-2 mb-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={copyMarkdown}
+          aria-label="Copy markdown to clipboard"
+          className="flex items-center gap-2"
+        >
+          {/* Icon switches based on copy status */}
+          {isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+          <span className="text-sm">{isCopied ? "Copied" : "Copy to Clipboard"}</span>
+        </Button>
+      </div>
+
       <Textarea
         value={markdown}
         onChange={handleChange}
